@@ -53,45 +53,9 @@
 
 ## 系统架构
 
-```mermaid
-flowchart TB
-    subgraph Ingest["知识库导入链路 (api.file_import_service :8000)"]
-        I1["PDF / MD 上传"] --> I2["MinerU v4 解析<br/>(PDF 转 Markdown)"]
-        I2 --> I3["VL 图说生成<br/>MinIO 图片存储"]
-        I3 --> I4["Small-to-Big 切分<br/>父块 600-1000 字 / 子块 150-250 字"]
-        I4 --> I5["LLM 主体识别<br/>写入 kb_item_names"]
-        I4 --> I6["向量文本清洗<br/>BGE-M3 稠密 + 稀疏向量"]
-        I4 --> I7[("MongoDB<br/>kb_parent_chunks")]
-        I6 --> I8[("Milvus<br/>kb_chunks")]
-    end
-
-    subgraph Query["智能问答链路 (api.query_service :8001)"]
-        Q1["用户提问 + MongoDB 多轮历史"] --> Q2["问题改写与主体确认<br/>(rewritten_query / core_question)"]
-        Q2 -->|"主体置信度不足 / 反问 / 拒答"| Q8["答案输出 + 结构化 sources 溯源<br/>(SSE 流式 / 同步)"]
-        Q2 -->|"三路并发召回"| Q3A["Milvus 混合检索<br/>(core_question)"]
-        Q2 -->|"三路并发召回"| Q3B["HyDE 假设文档<br/>Milvus 混合检索"]
-        Q2 -->|"WEB_SEARCH_ENABLED"| Q3C["百炼 WebSearch MCP"]
-        Q3A --> Q4["RRF 融合 (Top-15)"]
-        Q3B --> Q4
-        Q4 --> Q5["BGE-Reranker 滑窗打分<br/>按 parent_chunk_id 归并 (max)"]
-        Q3C --> Q5
-        Q5 --> Q6["分路断崖截断<br/>精排熔断拒答判定"]
-        Q6 -->|"回捞完整父块原文"| I7
-        Q6 --> Q7["LLM 生成 + 图片占位符确定性清洗"]
-        Q7 --> Q8
-    end
-
-    subgraph MCP["对外双异步 MCP Server（读写隔离）"]
-        M1["只读查询 MCP (:8002)<br/>api.mcp_query_server"]
-        M2["管理员导入 MCP (:8003)<br/>api.mcp_import_server"]
-    end
-
-    M1 -.->|"httpx 异步代理"| Q1
-    M2 -.->|"API Key 鉴权代理"| I1
-
-    Obs["Langfuse v3 可观测性<br/>阶段级切片日志"] -.-> I4
-    Obs -.-> Q5
-```
+<p align="center">
+  <img src="docs/assets/architecture.svg" alt="Shopkeeper-Brain System Architecture" width="100%" />
+</p>
 
 ---
 

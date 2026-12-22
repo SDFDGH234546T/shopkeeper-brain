@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="712" viewBox="0 0 1200 712">
+<defs>
+  <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="118%">
+    <feDropShadow dx="0" dy="1.5" stdDeviation="2.2" flood-color="#0F172A" flood-opacity="0.055"/>
+  </filter>
+  <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#F8FAFC"/>
+    <stop offset="100%" stop-color="#F1F5F9"/>
+  </linearGradient>
+  <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <circle cx="1.5" cy="1.5" r="0.9" fill="#CBD5E1" opacity="0.45"/>
+  </pattern>
+  <marker id="arrowSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#64748B"/></marker>
+  <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563EB"/></marker>
+  <marker id="arrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#059669"/></marker>
+  <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#6366F1"/></marker>
+  <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#D97706"/></marker>
+  <marker id="arrowRose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#E11D48"/></marker>
+</defs>
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', Helvetica, Arial, sans-serif; }
+</style>
+<rect x="0" y="0" width="1200" height="712" rx="16" fill="url(#bgGrad)" stroke="#E2E8F0" stroke-width="1.2" />
+<rect x="0" y="0" width="1200" height="712" rx="16" fill="url(#dotGrid)" stroke="none" stroke-width="0" />
+<text x="34" y="38" text-anchor="start" font-size="20.5" font-weight="800" fill="#0F172A" >Shopkeeper-Brain System Architecture</text>
+<text x="34" y="58" text-anchor="start" font-size="11.4" font-weight="500" fill="#64748B" >LangGraph Hybrid RAG · Small-to-Big Indexing · Dual Async MCP · Qwen3-8B BF16 LoRA · Ragas R0–R12</text>
+<rect x="852" y="26" width="106" height="24" rx="12.0" fill="#D1FAE5" stroke="none" stroke-width="0" />
+<text x="905.0" y="41.468" text-anchor="middle" font-size="10.2" font-weight="700" fill="#065F46" >Recall 98.7%</text>
+<rect x="966" y="26" width="106" height="24" rx="12.0" fill="#DBEAFE" stroke="none" stroke-width="0" />
+<text x="1019.0" y="41.468" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1E40AF" >Precision 1.00</text>
+<rect x="1080" y="26" width="88" height="24" rx="12.0" fill="#FEF3C7" stroke="none" stroke-width="0" />
+<text x="1124.0" y="41.468" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400E" >Rerank 0.4s</text>
+<rect x="30" y="78" width="1140" height="86" rx="12" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.3" />
+<rect x="46" y="88" width="210" height="20" rx="10.0" fill="#EEF2FF" stroke="none" stroke-width="0" />
+<text x="151.0" y="101.264" text-anchor="middle" font-size="9.6" font-weight="700" fill="#4338CA" >接入与协议层  ACCESS &amp; DUAL MCP</text>
+<text x="1154" y="102" text-anchor="end" font-size="9.4" font-weight="600" fill="#64748B" >Read / Write Isolation · httpx 异步代理（零重复占显存）</text>
+<rect x="48" y="114" width="242" height="40" rx="8" fill="#F5F3FF" stroke="#A5B4FC" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="48" y="114" width="4" height="40" rx="2" fill="#6366F1"/>
+<text x="62" y="131.0" text-anchor="start" font-size="10.6" font-weight="700" fill="#0F172A" >Admin Import MCP  (:8003)</text>
+<text x="62" y="146.0" text-anchor="start" font-size="8.6" font-weight="500" fill="#475569" >Write 权限隔离 · API Key 鉴权</text>
+<rect x="304" y="114" width="128" height="40" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+<text x="368.0" y="131.0" text-anchor="middle" font-size="10.6" font-weight="700" fill="#0F172A" >import.html</text>
+<text x="368.0" y="146.0" text-anchor="middle" font-size="8.6" font-weight="500" fill="#475569" >上传与进度轮询</text>
+<rect x="443" y="122" width="2" height="24" rx="1" fill="#E2E8F0" stroke="none" stroke-width="0" />
+<rect x="456" y="114" width="262" height="40" rx="8" fill="#F5F3FF" stroke="#A5B4FC" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="456" y="114" width="4" height="40" rx="2" fill="#6366F1"/>
+<text x="470" y="131.0" text-anchor="start" font-size="10.6" font-weight="700" fill="#0F172A" >Read-Only Query MCP  (:8002)</text>
+<text x="470" y="146.0" text-anchor="start" font-size="8.6" font-weight="500" fill="#475569" >streamable-http / sse / stdio</text>
+<rect x="734" y="114" width="198" height="40" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+<text x="833.0" y="131.0" text-anchor="middle" font-size="10.6" font-weight="700" fill="#0F172A" >chat.html  (SSE 流式)</text>
+<text x="833.0" y="146.0" text-anchor="middle" font-size="8.6" font-weight="500" fill="#475569" >回答 · 手册图片 · sources 溯源</text>
+<rect x="948" y="114" width="204" height="40" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+<text x="1050.0" y="131.0" text-anchor="middle" font-size="10.6" font-weight="700" fill="#0F172A" >External AI Agents</text>
+<text x="1050.0" y="146.0" text-anchor="middle" font-size="8.6" font-weight="500" fill="#475569" >Cursor / Claude / 业务 Bot</text>
+<path d="M 169 154 L 169 184" fill="none" stroke="#6366F1" stroke-width="1.6" stroke-dasharray="4,3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowIndigo)"/>
+<path d="M 368 154 L 368 184" fill="none" stroke="#2563EB" stroke-width="1.6"  stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowBlue)"/>
+<path d="M 587 154 L 587 184" fill="none" stroke="#6366F1" stroke-width="1.6" stroke-dasharray="4,3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowIndigo)"/>
+<path d="M 833 154 L 833 184" fill="none" stroke="#059669" stroke-width="1.6"  stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowGreen)"/>
+<path d="M 1050 154 L 1050 172 L 605 172 L 605 184" fill="none" stroke="#64748B" stroke-width="1.2" stroke-dasharray="3,3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowSlate)"/>
+<rect x="30" y="188" width="408" height="374" rx="14" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4" />
+<rect x="46" y="200" width="206" height="21" rx="10.5" fill="#DBEAFE" stroke="none" stroke-width="0" />
+<text x="149.0" y="213.764" text-anchor="middle" font-size="9.6" font-weight="700" fill="#1D4ED8" >离线入库链路  INGEST  (:8000)</text>
+<text x="422" y="214" text-anchor="end" font-size="9.2" font-weight="600" fill="#64748B" >LangGraph · Single Worker</text>
+<rect x="64" y="236" width="340" height="44" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="64" y="236" width="4" height="44" rx="2" fill="#2563EB"/>
+<text x="78" y="255.0" text-anchor="start" font-size="11.2" font-weight="700" fill="#0F172A" >1. 文档接收与路由  node_entry</text>
+<text x="78" y="270.0" text-anchor="start" font-size="9.2" font-weight="500" fill="#475569" >支持 .pdf / .md 上传 · FastAPI BackgroundTasks</text>
+<rect x="64" y="298" width="340" height="44" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="64" y="298" width="4" height="44" rx="2" fill="#2563EB"/>
+<text x="78" y="317.0" text-anchor="start" font-size="11.2" font-weight="700" fill="#0F172A" >2. MinerU v4 解析  node_pdf_to_md</text>
+<text x="78" y="332.0" text-anchor="start" font-size="9.2" font-weight="500" fill="#475569" >PDF → 结构化 Markdown（版面与表格还原）</text>
+<rect x="64" y="360" width="340" height="44" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="64" y="360" width="4" height="44" rx="2" fill="#2563EB"/>
+<text x="78" y="379.0" text-anchor="start" font-size="11.2" font-weight="700" fill="#0F172A" >3. 视觉图说与图床  node_md_img</text>
+<text x="78" y="394.0" text-anchor="start" font-size="9.2" font-weight="500" fill="#475569" >qwen3-vl-flash 生成图说 · 上传 MinIO 替换链接</text>
+<rect x="64" y="422" width="340" height="48" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="64" y="422" width="4" height="48" rx="2" fill="#2563EB"/>
+<text x="78" y="443.0" text-anchor="start" font-size="11.2" font-weight="700" fill="#0F172A" >4. Small-to-Big 父子切分  document_split</text>
+<text x="78" y="458.0" text-anchor="start" font-size="9.2" font-weight="500" fill="#475569" >扣 URL 算纯文本 · 保整表 · 父 600–1000 / 子 150–250 字</text>
+<rect x="48" y="494" width="178" height="50" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="48" y="494" width="4" height="50" rx="2" fill="#2563EB"/>
+<text x="62" y="516.0" text-anchor="start" font-size="10.6" font-weight="700" fill="#0F172A" >5a. 主体识别</text>
+<text x="62" y="531.0" text-anchor="start" font-size="8.4" font-weight="500" fill="#475569" >LLM 提取并入 kb_item_names</text>
+<rect x="242" y="494" width="180" height="50" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="242" y="494" width="4" height="50" rx="2" fill="#2563EB"/>
+<text x="256" y="516.0" text-anchor="start" font-size="10.4" font-weight="700" fill="#0F172A" >5b. 向量清洗与双向量</text>
+<text x="256" y="531.0" text-anchor="start" font-size="8.2" font-weight="500" fill="#475569" >去 URL/乱码 · BGE-M3 → Milvus</text>
+<path d="M 234 280 L 234 296" fill="none" stroke="#2563EB" stroke-width="1.6"  stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowBlue)"/>
+<path d="M 234 342 L 234 358" fill="none" stroke="#2563EB" stroke-width="1.6"  stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowBlue)"/>
+<path d="M 234 404 L 234 420" fill="none" stroke="#2563EB" stroke-width="1.6"  stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowBlue)"/>
+<path d="M 176 470 L 137 492" fill="none" stroke="#2563EB" stroke-width="1.5"  stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowBlue)"/>
+<path d="M 292 470 L 332 492" fill="none" stroke="#2563EB" stroke-width="1.5"  stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowBlue)"/>
+<rect x="456" y="188" width="714" height="374" rx="14" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.4" />
+<rect x="472" y="200" width="234" height="21" rx="10.5" fill="#D1FAE5" stroke="none" stroke-width="0" />
+<text x="589.0" y="213.764" text-anchor="middle" font-size="9.6" font-weight="700" fill="#047857" >在线混合检索问答链路  QUERY  (:8001)</text>
+<text x="1154" y="214" text-anchor="end" font-size="9.2" font-weight="600" fill="#64748B" >LangGraph · Thread-Safe GPU RLock</text>
+<rect x="478" y="236" width="404" height="48" rx="8" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="478" y="236" width="4" height="48" rx="2" fill="#059669"/>
+<text x="492" y="257.0" text-anchor="start" font-size="11.2" font-weight="700" fill="#0F172A" >1. 问题改写与主体确认  node_item_name_confirm</text>
+<text x="492" y="272.0" text-anchor="start" font-size="9.2" font-weight="500" fill="#475569" >多轮历史 → rewritten_query / core_question（去主体）+ 阈值判定</text>
+<rect x="934" y="236" width="214" height="48" rx="8" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="934" y="236" width="4" height="48" rx="2" fill="#E11D48"/>
+<text x="948" y="257.0" text-anchor="start" font-size="10.5" font-weight="700" fill="#9F1239" >第一层：拒答 / 反问短路</text>
+<text x="948" y="272.0" text-anchor="start" font-size="8.4" font-weight="500" fill="#475569" >置信度 &lt; 0.60 拒答 · 0.60–0.70 反问</text>
+<path d="M 882 260 L 932 260" fill="none" stroke="#E11D48" stroke-width="1.5" stroke-dasharray="4,3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowRose)"/>
+<rect x="890.0" y="236.0" width="34.0" height="18" rx="9" fill="#FFF1F2" stroke="#FECDD3" stroke-width="0.9" />
+<text x="907" y="248.2" text-anchor="middle" font-size="9.0" font-weight="700" fill="#BE123C" >短路</text>
+<rect x="476" y="306" width="464" height="78" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0" stroke-dasharray="4,3"/>
+<text x="490" y="322" text-anchor="start" font-size="9.3" font-weight="700" fill="#475569" >2. 三路并发召回（单路异常自动降级容错）</text>
+<rect x="488" y="332" width="138" height="42" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2" filter="url(#cardShadow)"/>
+<text x="557.0" y="350.0" text-anchor="middle" font-size="10.1" font-weight="700" fill="#0F172A" >2a. Milvus 混合</text>
+<text x="557.0" y="365.0" text-anchor="middle" font-size="8.3" font-weight="500" fill="#475569" >core_question · Top-15</text>
+<rect x="639" y="332" width="138" height="42" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2" filter="url(#cardShadow)"/>
+<text x="708.0" y="350.0" text-anchor="middle" font-size="10.1" font-weight="700" fill="#0F172A" >2b. HyDE + Milvus</text>
+<text x="708.0" y="365.0" text-anchor="middle" font-size="8.3" font-weight="500" fill="#475569" >假设性文档 · Top-15</text>
+<rect x="790" y="332" width="138" height="42" rx="8" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.2" filter="url(#cardShadow)"/>
+<text x="859.0" y="350.0" text-anchor="middle" font-size="9.9" font-weight="700" fill="#0F172A" >2c. WebSearch MCP</text>
+<text x="859.0" y="365.0" text-anchor="middle" font-size="8.2" font-weight="500" fill="#475569" >WEB_SEARCH_ENABLED</text>
+<path d="M 680 284 L 680 304" fill="none" stroke="#059669" stroke-width="1.6"  stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowGreen)"/>
+<rect x="488" y="408" width="289" height="44" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="488" y="408" width="4" height="44" rx="2" fill="#059669"/>
+<text x="502" y="427.0" text-anchor="start" font-size="10.6" font-weight="700" fill="#0F172A" >3. RRF 倒数排名融合  node_rrf</text>
+<text x="502" y="442.0" text-anchor="start" font-size="8.4" font-weight="500" fill="#475569" >仅融合本地 2a + 2b · 窗口 Top-15 · 保留来源分</text>
+<path d="M 557 374 L 557 406" fill="none" stroke="#059669" stroke-width="1.5"  stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowGreen)"/>
+<path d="M 708 374 L 708 406" fill="none" stroke="#059669" stroke-width="1.5"  stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowGreen)"/>
+<rect x="488" y="474" width="440" height="72" rx="8" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="488" y="474" width="4" height="72" rx="2" fill="#059669"/>
+<text x="502" y="494" text-anchor="start" font-size="10.5" font-weight="700" fill="#0F172A" >4. BGE-Reranker 原文滑窗精排 + 分路断崖  node_rerank</text>
+<text x="502" y="510" text-anchor="start" font-size="8.6" font-weight="500" fill="#475569" >512-token 滑窗 batch 打分（~0.4s）→ 按 parent_chunk_id 归并 (max)</text>
+<rect x="502" y="518" width="122" height="19" rx="9.5" fill="#D1FAE5" stroke="none" stroke-width="0" />
+<text x="563.0" y="530.56" text-anchor="middle" font-size="9.0" font-weight="700" fill="#065F46" >本地/网页独立断崖</text>
+<rect x="630" y="518" width="138" height="19" rx="9.5" fill="#FFE4E6" stroke="none" stroke-width="0" />
+<text x="699.0" y="530.56" text-anchor="middle" font-size="9.0" font-weight="700" fill="#9F1239" >第二层熔断阈值 0.08</text>
+<rect x="774" y="518" width="142" height="19" rx="9.5" fill="#FEF3C7" stroke="none" stroke-width="0" />
+<text x="845.0" y="530.56" text-anchor="middle" font-size="9.0" font-weight="700" fill="#92400E" >MongoDB 父块原文回捞</text>
+<path d="M 632 452 L 632 472" fill="none" stroke="#059669" stroke-width="1.6"  stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowGreen)"/>
+<path d="M 859 374 L 859 472" fill="none" stroke="#6366F1" stroke-width="1.5"  stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowIndigo)"/>
+<rect x="822.0" y="421.0" width="74.0" height="18" rx="9" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="0.9" />
+<text x="859" y="433.2" text-anchor="middle" font-size="9.0" font-weight="700" fill="#4338CA" >异源直进精排</text>
+<rect x="964" y="316" width="184" height="78" rx="8" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="964" y="316" width="4" height="78" rx="2" fill="#059669"/>
+<text x="978" y="336" text-anchor="start" font-size="10.8" font-weight="700" fill="#0F172A" >5. 答案生成节点</text>
+<text x="978" y="352" text-anchor="start" font-size="8.4" font-weight="500" fill="#475569" >LLM_ANSWER_MODEL 热切</text>
+<rect x="974" y="362" width="66" height="20" rx="10.0" fill="#E2E8F0" stroke="none" stroke-width="0" />
+<text x="1007.0" y="374.89" text-anchor="middle" font-size="8.5" font-weight="700" fill="#334155" >云端 Flash</text>
+<rect x="1046" y="362" width="92" height="20" rx="10.0" fill="#D1FAE5" stroke="none" stroke-width="0" />
+<text x="1092.0" y="374.89" text-anchor="middle" font-size="8.5" font-weight="700" fill="#065F46" >Qwen3-8B LoRA</text>
+<rect x="964" y="418" width="184" height="128" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="964" y="418" width="4" height="128" rx="2" fill="#059669"/>
+<text x="978" y="438" text-anchor="start" font-size="10.5" font-weight="700" fill="#0F172A" >6. 确定性后处理与输出</text>
+<text x="978" y="454" text-anchor="start" font-size="8.5" font-weight="500" fill="#475569" >第三层：证据不足拒答</text>
+<rect x="978" y="466" width="156" height="21" rx="10.5" fill="#F1F5F9" stroke="none" stroke-width="0" />
+<text x="1056.0" y="479.39" text-anchor="middle" font-size="8.5" font-weight="700" fill="#334155" >clean_answer_image_block()</text>
+<rect x="978" y="492" width="156" height="21" rx="10.5" fill="#DBEAFE" stroke="none" stroke-width="0" />
+<text x="1056.0" y="505.39" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1E40AF" >extract_sources() 零幻觉溯源</text>
+<rect x="978" y="518" width="156" height="20" rx="10.0" fill="#D1FAE5" stroke="none" stroke-width="0" />
+<text x="1056.0" y="530.924" text-anchor="middle" font-size="8.6" font-weight="700" fill="#065F46" >SSE 流式 / MongoDB 落库</text>
+<path d="M 928 510 L 946 510 L 946 355 L 962 355" fill="none" stroke="#059669" stroke-width="1.6"  stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowGreen)"/>
+<path d="M 1056 394 L 1056 416" fill="none" stroke="#059669" stroke-width="1.6"  stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowGreen)"/>
+<path d="M 1148 260 L 1161 260 L 1161 452 L 1150 452" fill="none" stroke="#E11D48" stroke-width="1.4" stroke-dasharray="4,3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowRose)"/>
+<rect x="30" y="588" width="1140" height="102" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" />
+<rect x="46" y="598" width="250" height="20" rx="10.0" fill="#FEF3C7" stroke="none" stroke-width="0" />
+<text x="171.0" y="611.196" text-anchor="middle" font-size="9.4" font-weight="700" fill="#92400E" >存储 · 本地推理 · 可观测 · 评估微调底座</text>
+<rect x="48" y="626" width="212" height="52" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="48" y="626" width="4" height="52" rx="2" fill="#D97706"/>
+<text x="62" y="649.0" text-anchor="start" font-size="10.4" font-weight="700" fill="#0F172A" >Milvus  (Hybrid Vector)</text>
+<text x="62" y="664.0" text-anchor="start" font-size="8.3" font-weight="500" fill="#475569" >kb_chunks + kb_item_names · HNSW</text>
+<rect x="274" y="626" width="212" height="52" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="274" y="626" width="4" height="52" rx="2" fill="#D97706"/>
+<text x="288" y="649.0" text-anchor="start" font-size="10.4" font-weight="700" fill="#0F172A" >MongoDB  (Doc &amp; History)</text>
+<text x="288" y="664.0" text-anchor="start" font-size="8.3" font-weight="500" fill="#475569" >kb_parent_chunks + chat_message</text>
+<rect x="500" y="626" width="170" height="52" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="500" y="626" width="4" height="52" rx="2" fill="#D97706"/>
+<text x="514" y="649.0" text-anchor="start" font-size="10.4" font-weight="700" fill="#0F172A" >MinIO  (Object Store)</text>
+<text x="514" y="664.0" text-anchor="start" font-size="8.3" font-weight="500" fill="#475569" >手册提取图片 · URL 托管</text>
+<rect x="684" y="626" width="228" height="52" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="684" y="626" width="4" height="52" rx="2" fill="#475569"/>
+<text x="698" y="649.0" text-anchor="start" font-size="10.4" font-weight="700" fill="#0F172A" >Local GPU FP16  (~2.3 GB)</text>
+<text x="698" y="664.0" text-anchor="start" font-size="8.3" font-weight="500" fill="#475569" >BGE-M3 + BGE-Reranker-Large</text>
+<rect x="926" y="626" width="226" height="52" rx="8" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="926" y="626" width="4" height="52" rx="2" fill="#7C3AED"/>
+<text x="940" y="649.0" text-anchor="start" font-size="10.4" font-weight="700" fill="#0F172A" >Langfuse v3 + Ragas + SFT</text>
+<text x="940" y="664.0" text-anchor="start" font-size="8.3" font-weight="500" fill="#475569" >Trace 观测 · R0–R12 · BF16 LoRA</text>
+<path d="M 154 562 L 154 624" fill="none" stroke="#D97706" stroke-width="1.4" stroke-dasharray="3,3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowAmber)"/>
+<rect x="127.0" y="568.0" width="54.0" height="18" rx="9" fill="#FFFBEB" stroke="#FDE68A" stroke-width="0.9" />
+<text x="154" y="580.2" text-anchor="middle" font-size="9.0" font-weight="700" fill="#92400E" >向量写入</text>
+<path d="M 380 562 L 380 624" fill="none" stroke="#D97706" stroke-width="1.4" stroke-dasharray="3,3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowAmber)"/>
+<rect x="353.0" y="568.0" width="54.0" height="18" rx="9" fill="#FFFBEB" stroke="#FDE68A" stroke-width="0.9" />
+<text x="380" y="580.2" text-anchor="middle" font-size="9.0" font-weight="700" fill="#92400E" >父块存储</text>
+<path d="M 708 562 L 708 586" fill="none" stroke="#D97706" stroke-width="1.4" stroke-dasharray="3,3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowAmber)"/>
+<path d="M 1039 562 L 1039 586" fill="none" stroke="#6366F1" stroke-width="1.3" stroke-dasharray="3,3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowIndigo)"/>
+</svg>
