@@ -163,6 +163,7 @@ data/sft/
 # Local runtime artifacts, logs & private manuals
 output/
 logs/
+docker_data/
 doc/*.pdf
 test/
 test.py

@@ -3,6 +3,7 @@
 > 面向企业产品手册与多模态文档的 **生产级 RAG 智能知识库系统**：基于 **LangGraph** 构建入库与三路并发混合检索闭环，落地 **Small-to-Big 父子索引**、**Rerank 滑窗分路断崖截断**、**三层拒答机制**、**结构化溯源**、**双异步 MCP Server（读写隔离）** 与 **Qwen3-8B BF16 LoRA OOD 蒸馏微调**，并通过 **Ragas（R0 → R12）** 完成全链路可复现评测。
 
 <p align="left">
+  <a href="https://github.com/SDFDGH234546T/shopkeeper-brain/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/SDFDGH234546T/shopkeeper-brain/actions/workflows/ci.yml/badge.svg" /></a>
   <img alt="Python 3.12+" src="https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white" />
   <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0.135%2B-009688?logo=fastapi&logoColor=white" />
   <img alt="LangGraph" src="https://img.shields.io/badge/LangGraph-StateGraph-1C3C3C" />
@@ -87,6 +88,69 @@
 
 ---
 
+## 典型 Bad Case 穿透排查精选
+
+> 不靠盲目换大模型，而是通过**阶段级切片日志（保留集 + 淘汰集）**把隐藏瓶颈逐个打穿：
+
+| 现象（端到端表面） | 阶段日志揪出的真实根因 | 针对性方案 | 量化结果 |
+|---|---|---|---|
+| **R2**：Query 侧优化后，总指标反跌（`Precision 0.38 → 0.22`） | 阶段 2a 本地目标块其实**已全排 #1**；但在阶段 4b，10 篇超长网页被 LLM 改写压缩后获 `0.993–0.9999` 虚高分，**本地切片存活数全是 0 条**，且串行压缩单题耗时 **~33s** | 移除 LLM 改写，改为 **512-token 原文滑窗 + max-pooling**，`WEB_SEARCH_COUNT` 从 `10` 收紧至 `4` | Rerank 耗时 **33s → 0.4s（~80×）**，`Precision` 跃升至 `0.6000` |
+| **R4**：Q4/Q5 的本地正确块在 RRF 稳居 #1/#2，却在精排仅得 **`0.0680` / `0.0409`** | 手册正文全用 **“本设备”** 指代、不出现型号 `HAK180`，Cross-Encoder 严重偏向字面含型号的网页，并在混合池断崖把本地一刀切死 | 拆分 `milvus` / `web` **独立断崖截断 + 本地优先配额**；R6 进一步在入口同轮产出 **`core_question`（去主体）** 消除代词失配 | Q4 **`0.0680 → 0.9976`**，Q5 **`0.0409 → 0.9982`**，`Recall` 达 `0.9333` |
+| **R7**：上线父子索引后，Q4 `Recall` 依然锁死在 `0.6667` | 下钻原文发现温湿度条款早已 100% 召回，真正元凶是 `qa.csv` 的 `ground_truth` 混入了一条无关跨章节**脏标注** | 修正评测集脏标注，同时保留 Small-to-Big 架构优势 | `Faithfulness` **5/5 满分 `1.0000`**，`Correctness` 暴涨 **+0.1683** |
+
+---
+
+## MCP 接入与返回示例
+
+项目对外暴露**读写隔离**的双异步 MCP Server（通过 `httpx` 异步代理后端 FastAPI，不重复占 GPU 显存）：
+
+### 客户端配置（Cursor / Claude Desktop / 任意 MCP Host）
+
+```json
+{
+  "mcpServers": {
+    "shopkeeper-kb-query": {
+      "url": "http://127.0.0.1:8002/mcp",
+      "headers": {
+        "Authorization": "Bearer <YOUR_MCP_QUERY_API_KEY>"
+      }
+    },
+    "shopkeeper-kb-import": {
+      "url": "http://127.0.0.1:8003/mcp",
+      "headers": {
+        "Authorization": "Bearer <YOUR_MCP_IMPORT_API_KEY>"
+      }
+    }
+  }
+}
+```
+
+### `ask_knowledge_base` 返回结构示例
+
+```json
+{
+  "ok": true,
+  "session_id": "demo_session_001",
+  "answer": "设备使用环境温度需保持在 10°C~35°C，相对湿度 20%~80%（无冷凝）。",
+  "done_list": ["确认问题产品", "切片搜索", "切片搜索(假设性文档)", "倒排融合", "重排序", "生成答案"],
+  "image_urls": [],
+  "sources": [
+    {
+      "index": 1,
+      "type": "local",
+      "file_title": "hak180产品安全手册",
+      "title": "设备",
+      "item_name": "兄弟HAK 180烫金机",
+      "score": 0.9976,
+      "url": ""
+    }
+  ],
+  "message": "demo_session_001已经完成问题解析"
+}
+```
+
+---
+
 ## 服务矩阵与快速开始
 
 ### 前置依赖
@@ -95,10 +159,13 @@
 - 模型权重：`BAAI/bge-m3` 与 `BAAI/bge-reranker-large`（本地部署，8GB 显存开启 `FP16=1` 常驻约 2.2–2.5 GB）
 - 云端 API：兼容 OpenAI 协议的 LLM/VL 接口（如阿里云百炼、智谱）、MinerU v4 Token（PDF 解析）
 
-### 1. 安装依赖与配置环境变量
+### 1. 拉起基础设施、安装依赖与配置环境变量
 
 ```powershell
-# 同步依赖
+# 可选：使用 Docker Compose 一键启动 Milvus + etcd + MinIO + MongoDB
+docker compose up -d
+
+# 同步 Python 依赖
 uv sync
 
 # 复制环境变量模板并填入真实密钥与服务地址
@@ -126,10 +193,13 @@ Windows 下可直接运行一键启停脚本 [start.ps1](start.ps1)：
 
 > **单进程提示**：任务进度字典（`utils/task_utils.py`）与 SSE 队列（`utils/sse_utils.py`）目前驻留单进程内存，导入与查询服务请以单 worker 运行。
 
-### 3. 运行离线 Ragas 评估
+### 3. 运行离线单测与 Ragas 评估
 
 ```powershell
-# 全量评估（输出自动带时间戳，避免覆盖）
+# 离线纯函数单元测试（无需 GPU、数据库或 API Key）
+.\.venv\Scripts\python.exe -m pytest -v
+
+# 全量 Ragas 评估（输出自动带时间戳，避免覆盖）
 .\.venv\Scripts\python.exe eval/eval.py --input eval/qa_rs12.csv
 
 # 抽样快速验证
@@ -165,6 +235,9 @@ shopkeeper-brain/
 │   ├── RAG_OPTIMIZATION_SUMMARY.md
 │   ├── EVAL_OPTIMIZATION_LOG.md
 │   └── assets/
+├── tests/                        # 离线纯函数单元测试（CI 自动执行）
+├── .github/workflows/ci.yml      # GitHub Actions CI（语法检查 + ruff + pytest）
+├── docker-compose.yml            # Milvus + etcd + MinIO + MongoDB 一键编排
 ├── .env.example                  # 脱敏环境变量模板
 ├── start.ps1                     # Windows 一键启停脚本
 └── pyproject.toml
