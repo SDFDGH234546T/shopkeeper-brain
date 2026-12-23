@@ -15,12 +15,21 @@
 ---
 
 
+## 效果演示
+
+### 1. 智能问答演示（37s）
+
+> 多轮上下文改写与主体确认 → 三路并发检索（Milvus + HyDE + WebSearch MCP）→ 滑窗精排与父块回捞 → SSE 流式输出、手册图片渲染与确定性 `sources` 溯源。
+
 https://github.com/user-attachments/assets/2ab17ef5-b8cf-4165-bfcb-7fabc3060249
 
+### 2. 知识库导入演示（30s）
+
+> PDF / Markdown 上传 → MinerU v4 版面解析 → VL 图说生成与 MinIO 托管 → Small-to-Big 父子切块 → BGE-M3 双向量写入 Milvus / MongoDB，实时轮询节点进度。
 
 https://github.com/user-attachments/assets/4637c21c-4070-4c06-9dda-ad55306403c5
 
-
+---
 
 ## 核心量化成果
 
