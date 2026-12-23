@@ -14,6 +14,14 @@
 
 ---
 
+
+https://github.com/user-attachments/assets/2ab17ef5-b8cf-4165-bfcb-7fabc3060249
+
+
+https://github.com/user-attachments/assets/4637c21c-4070-4c06-9dda-ad55306403c5
+
+
+
 ## 核心量化成果
 
 ### 1. R0 → R7 检索与生成全链路迭代（HAK 180 安全手册基准）
